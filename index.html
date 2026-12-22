@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKD45 · Simulasi CAT SKD CPNS 45 Hari</title>
+<meta name="description" content="Simulasi CAT SKD CPNS persis ujian asli: 110 soal TWK, TIU, TKP, timer 100 menit, skor per subtes, pembahasan, dan rencana belajar 45 hari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1220; --ink2:#111c30; --paper:#f6f8fc; --card:#ffffff;
+  --line:#e2e8f2; --muted:#5b6b82; --blue:#2563eb; --blue2:#1d4ed8;
+  --cyan:#06b6d4; --green:#059669; --amber:#d97706; --red:#dc2626;
+  --radius:18px; --shadow:0 24px 60px -24px rgba(11,18,32,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+
+/* topbar */
+.topbar{background:var(--ink);color:#cbd5e1;font-size:12.5px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.topbar b{color:#fff}
+.countdown{display:flex;gap:6px;align-items:center}
+.cd{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:3px 8px;text-align:center;min-width:46px}
+.cd b{display:block;font-size:14px;line-height:1.1;color:#fff}
+.cd span{font-size:8.5px;letter-spacing:.14em;color:#94a3b8}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(246,248,252,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;letter-spacing:-.02em}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;display:grid;place-items:center;font-size:15px;font-weight:900;box-shadow:0 10px 22px -10px rgba(37,99,235,.7)}
+.logo em{font-style:normal;color:var(--blue)}
+.nav-links{display:flex;gap:30px;font-size:14px;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:13px 22px;font-weight:700;font-size:14.5px;transition:.2s}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 14px 28px -12px rgba(37,99,235,.65)}
+.btn-primary:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:#c3cede}
+.btn-sm{padding:10px 18px;font-size:13.5px}
+
+/* hero */
+.hero{position:relative;padding:64px 0 54px;background:
+  radial-gradient(720px 420px at 88% -10%,rgba(37,99,235,.16),transparent 60%),
+  radial-gradient(560px 380px at -10% 20%,rgba(6,182,212,.12),transparent 60%),var(--paper)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(5,150,105,.16)}
+h1{font-size:clamp(40px,5.4vw,66px);line-height:1.04;letter-spacing:-.035em;font-weight:900;margin:22px 0 18px}
+h1 .grad{background:linear-gradient(92deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:17.5px;line-height:1.65;color:var(--muted);max-width:540px}
+.hero-cta{display:flex;gap:12px;margin:30px 0 34px;flex-wrap:wrap}
+.hero-proof{display:flex;gap:0;border-top:1px solid var(--line);padding-top:22px;flex-wrap:wrap}
+.proof{padding-right:28px;margin-right:28px;border-right:1px solid var(--line)}
+.proof:last-child{border:none}
+.proof b{font-size:24px;font-weight:900;letter-spacing:-.02em;display:block}
+.proof span{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.trust span{font-size:12px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+
+/* CAT console */
+.console{background:var(--ink);border-radius:22px;box-shadow:var(--shadow);color:#e2e8f0;overflow:hidden;border:1px solid #1e293b}
+.console-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #1e293b;background:var(--ink2)}
+.dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:50%;background:#334155}
+.console-title{font-size:12px;letter-spacing:.16em;font-weight:700;color:#94a3b8}
+.timer{background:#0f172a;border:1px solid #334155;color:#fbbf24;border-radius:9px;padding:5px 12px;font-weight:700;font-size:15px}
+.console-body{padding:20px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tab{flex:1;background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:11px;padding:10px 6px;font-weight:700;font-size:13px;transition:.15s}
+.tab.active{background:#fff;color:var(--ink);border-color:#fff}
+.q-meta{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.1em;color:#94a3b8;font-weight:700;margin-bottom:10px}
+.q-text{font-size:18.5px;font-weight:700;line-height:1.5;color:#fff;min-height:56px}
+.options{display:grid;gap:9px;margin:18px 0 6px}
+.opt{display:flex;align-items:center;gap:13px;text-align:left;background:#141f33;border:1.5px solid #263650;color:#e2e8f0;border-radius:13px;padding:13px 15px;font-size:15px;font-weight:600;transition:.15s;width:100%}
+.opt:hover{border-color:#3b587f;background:#182740}
+.opt .key{width:29px;height:29px;flex:none;border-radius:8px;background:#263650;display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.opt.correct{background:rgba(5,150,105,.16);border-color:var(--green);color:#a7f3d0}
+.opt.correct .key{background:var(--green);color:#fff}
+.opt.wrong{background:rgba(220,38,38,.14);border-color:var(--red);color:#fecaca}
+.opt.wrong .key{background:var(--red);color:#fff}
+.explain{display:none;background:rgba(37,99,235,.13);border:1px solid rgba(96,165,250,.4);border-radius:13px;padding:14px 16px;font-size:13.5px;line-height:1.6;color:#bfdbfe;margin-top:12px}
+.explain.show{display:block}
+.explain b{color:#fff}
+.progress-row{display:flex;align-items:center;gap:14px;margin:18px 0 14px;font-size:11px;letter-spacing:.12em;color:#94a3b8;font-weight:700}
+.progress{flex:1;height:7px;background:#1e293b;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .4s}
+.console-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cbtn{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:11px;padding:11px 18px;font-weight:700;font-size:13.5px}
+.cbtn:hover{background:#263650}
+.cbtn.next{background:#fff;color:var(--ink);border-color:#fff}
+.cbtn.flag{color:#fbbf24;background:none;border:none}
+.navgrid-label{font-size:10.5px;letter-spacing:.16em;color:#64748b;font-weight:800;margin:20px 0 9px}
+.navgrid{display:grid;grid-template-columns:repeat(22,1fr);gap:4px}
+.navgrid button{aspect-ratio:1;border:none;border-radius:4px;background:#263650;padding:0;transition:.15s}
+.navgrid button.done{background:var(--green)}
+.navgrid button.ragu{background:#f59e0b}
+.navgrid button.now{background:var(--red);box-shadow:0 0 0 2px #fff inset}
+.navgrid button.sample{cursor:pointer}
+.navgrid button.sample:hover{outline:2px solid #60a5fa}
+.legend{display:flex;gap:18px;font-size:11.5px;color:#94a3b8;margin-top:11px;flex-wrap:wrap}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+
+/* sections */
+section{padding:78px 0}
+.sec-head{max-width:680px;margin-bottom:42px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--blue);margin-bottom:12px}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;font-weight:900;line-height:1.12}
+.sec-head p{color:var(--muted);font-size:16.5px;line-height:1.65;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card h3{font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.card .sub{font-size:13.5px;color:var(--muted);line-height:1.6}
+.score-big{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.score-big small{font-size:18px;color:var(--muted);font-weight:700}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px}
+.pill.green{background:#d1fae5;color:#065f46}.pill.blue{background:#dbeafe;color:#1e40af}.pill.amber{background:#fef3c7;color:#92400e}
+.bar-row{margin:16px 0}
+.bar-row .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-row .lab span{color:var(--muted);font-weight:600}
+.bar{position:relative;height:11px;background:#eef2f8;border-radius:99px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .6s}
+.bar .thresh{position:absolute;top:-4px;bottom:-4px;width:2.5px;background:var(--ink);border-radius:2px}
+.bar .thresh::after{content:attr(data-l);position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:var(--muted)}
+canvas#trend{width:100%;height:230px;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.topic{margin:13px 0}
+.topic .lab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.topic .lab b{font-weight:800}
+.mini-bar{height:8px;background:#eef2f8;border-radius:99px;overflow:hidden}
+.mini-bar i{display:block;height:100%;border-radius:99px;transition:width .5s}
+
+/* plan */
+.plan-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:7px;margin-top:18px}
+.day{aspect-ratio:1;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--muted);transition:.15s;position:relative}
+.day:hover{border-color:var(--blue);color:var(--blue)}
+.day.done{background:#d1fae5;border-color:#a7f3d0;color:#065f46}
+.day.today{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 12px 24px -12px rgba(37,99,235,.8)}
+.day.cat{border-style:dashed;border-color:#f59e0b;color:#92400e;background:#fffbeb}
+.day.sel{outline:3px solid rgba(37,99,235,.35)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.task:last-child{border:none}
+.task .box{width:23px;height:23px;flex:none;border-radius:7px;border:2px solid #c3cede;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;transition:.15s}
+.task.done .box{background:var(--green);border-color:var(--green)}
+.task.done .t{text-decoration:line-through;color:var(--muted)}
+.task .t{font-weight:700;font-size:14.5px}
+.task .d{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.xpbar{height:10px;background:#eef2f8;border-radius:99px;overflow:hidden;margin-top:10px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#f59e0b);transition:width .5s}
+
+/* drill + ranking */
+.drill-q{font-size:40px;font-weight:900;letter-spacing:-.02em;text-align:center;margin:18px 0 6px}
+.drill-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.drill-opts button{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:15px 6px;font-weight:800;font-size:16px}
+.drill-opts button:hover{border-color:var(--blue)}
+.rank-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:13px;font-size:14px}
+.rank-row.me{background:#eff6ff;border:1.5px solid #bfdbfe;font-weight:800}
+.rank-no{width:32px;height:32px;flex:none;border-radius:9px;background:#eef2f8;display:grid;place-items:center;font-weight:900;font-size:13px}
+.rank-row.me .rank-no{background:var(--blue);color:#fff}
+.rank-row .sc{margin-left:auto;font-weight:900}
+
+/* calculator */
+input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+.calc-row{margin:18px 0}
+.calc-row .lab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:4px}
+.calc-out{background:var(--ink);color:#fff;border-radius:14px;padding:20px;margin-top:20px}
+.calc-out b{font-size:30px;font-weight:900}
+.calc-out p{color:#94a3b8;font-size:13px;line-height:1.6;margin-top:6px}
+
+/* pricing */
+.price-card{position:relative;display:flex;flex-direction:column}
+.price-card.featured{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:var(--shadow);transform:translateY(-8px)}
+.price-card.featured .sub,.price-card.featured li{color:#cbd5e1}
+.price{font-size:44px;font-weight:900;letter-spacing:-.035em;margin:16px 0 4px}
+.price small{font-size:14px;color:var(--muted);font-weight:600}
+.price-card ul{list-style:none;margin:20px 0 26px;display:grid;gap:11px;font-size:14px}
+.price-card li{display:flex;gap:10px;line-height:1.5}
+.price-card li::before{content:"✓";font-weight:900;color:var(--green);flex:none}
+.featured li::before{color:#34d399}
+.price-card .btn{margin-top:auto;justify-content:center}
+.tag-best{position:absolute;top:-13px;right:22px;background:linear-gradient(90deg,var(--blue),var(--cyan));color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;border-radius:999px;padding:6px 13px}
+
+/* faq */
+.faq{border:1px solid var(--line);border-radius:15px;background:#fff;margin-bottom:11px;overflow:hidden}
+.faq button{width:100%;background:none;border:none;text-align:left;padding:19px 22px;font-weight:800;font-size:15.5px;display:flex;justify-content:space-between;gap:16px}
+.faq .a{display:none;padding:0 22px 20px;color:var(--muted);font-size:14.5px;line-height:1.7}
+.faq.open .a{display:block}
+.faq .plus{color:var(--blue);font-size:20px;line-height:1}
+
+/* footer / misc */
+footer{background:var(--ink);color:#94a3b8;padding:58px 0 34px;font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
+footer h4{color:#fff;font-size:13px;letter-spacing:.12em;margin-bottom:15px}
+footer a{display:block;margin-bottom:10px}footer a:hover{color:#fff}
+.disclaimer{border-top:1px solid #1e293b;padding-top:24px;font-size:12.5px;line-height:1.7}
+.rank-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}.rank-no{width:30px;height:30px;border-radius:9px;background:#eff6ff;color:var(--blue);display:grid;place-items:center;font-weight:900}.rank-name{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:13px;font-weight:700;font-size:14px;box-shadow:var(--shadow);transition:.35s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(11,18,32,.62);backdrop-filter:blur(5px);z-index:90;place-items:center;padding:20px}
+.modal-bg.show{display:grid}
+.modal{background:#fff;border-radius:22px;padding:34px;max-width:460px;width:100%;text-align:center;box-shadow:var(--shadow)}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){
+  .hero-grid,.grid2{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .price-card.featured{transform:none}
+  section{padding:56px 0}.hero{padding:40px 0 44px}
+  .plan-grid{grid-template-columns:repeat(7,1fr)}
+  .navgrid{grid-template-columns:repeat(11,1fr)}
+  .proof{padding-right:18px;margin-right:18px}
+  .topbar .wrap{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div>SKD CPNS mulai <b>2 Februari 2027</b> · formasi <b>154.052</b> · pelamar <b>3,2 juta</b></div>
+  <div class="countdown" aria-label="Hitung mundur SKD">
+    <div class="cd"><b id="cd-d">41</b><span>HARI</span></div>
+    <div class="cd"><b id="cd-h">18</b><span>JAM</span></div>
+    <div class="cd"><b id="cd-m">16</b><span>MENIT</span></div>
+    <div class="cd"><b id="cd-s">40</b><span>DETIK</span></div>
+  </div>
+</div></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><span class="logo-mark">45</span><span>SKD<em>45</em></span></a>
+  <div class="nav-links">
+    <a href="#simulasi">Simulasi CAT</a><a href="#analisis">Analisis Skor</a>
+    <a href="#rencana">Rencana 45 Hari</a><a href="#paket">Paket</a>
+  </div>
+  <a class="btn btn-primary btn-sm" href="#simulasi">Tryout Gratis</a>
+</div></nav>
+
+<header class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <span class="badge"><i></i>SKD CPNS · FEBRUARI 2027</span>
+    <h1>Lulus ambang SKD,<br><span class="grad">terukur tiap hari.</span></h1>
+    <p class="lede">Simulasi CAT persis ujian asli: 110 soal TWK, TIU, dan TKP dalam 100 menit. Skor per subtes, pembahasan tiap soal, dan rencana belajar harian sampai hari H.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#simulasi">Mulai Simulasi Gratis →</a>
+      <a class="btn btn-ghost" href="#paket">Lihat Paket</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof"><b>110</b><span>SOAL PER PAKET</span></div>
+      <div class="proof"><b>100</b><span>MENIT TIMER</span></div>
+      <div class="proof"><b>10</b><span>PAKET CAT</span></div>
+      <div class="proof"><b>45</b><span>HARI RENCANA</span></div>
+    </div>
+    <div class="trust">
+      <span>✓ Kisi-kisi resmi TWK · TIU · TKP</span>
+      <span>✓ Ambang 65 / 80 / 166</span>
+      <span>✓ Tanpa klaim bocoran</span>
+    </div>
+  </div>
+
+  <div class="console" id="simulasi">
+    <div class="console-head">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="console-title" id="console-title">CAT SKD · PAKET 01</div>
+      <div class="timer mono" id="timer">100:00</div>
+    </div>
+    <div class="console-body">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <select id="pkg-select" aria-label="Pilih paket" style="flex:1;min-width:150px;padding:11px 13px;border-radius:11px;border:1.5px solid #263650;background:#111c30;color:#fff;font-weight:700">
+          <option value="1">Paket 01 · 110 soal</option><option value="2">Paket 02 · 110 soal</option><option value="3">Paket 03 · 110 soal</option><option value="4">Paket 04 · 110 soal</option><option value="5">Paket 05 · 110 soal</option><option value="6">Paket 06 · 110 soal</option><option value="7">Paket 07 · 110 soal</option><option value="8">Paket 08 · 110 soal</option><option value="9">Paket 09 · 110 soal</option><option value="10">Paket 10 · 110 soal</option>
+        </select>
+        <input id="player-name" placeholder="Nama untuk ranking" maxlength="40" style="flex:1;min-width:150px;padding:11px 13px;border-radius:11px;border:1.5px solid #263650;background:#111c30;color:#fff;font-weight:600">
+        <button class="cbtn" id="reset-btn">Ulang Paket</button>
+      </div>
+      <div class="tabs">
+        <button class="tab" data-tab="TWK">TWK · 30</button>
+        <button class="tab active" data-tab="TIU">TIU · 35</button>
+        <button class="tab" data-tab="TKP">TKP · 45</button>
+      </div>
+      <div class="q-meta"><span id="q-pos">SOAL 1 / 110</span><span id="q-cat">TIU · Numerik · Deret</span></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="explain" id="explain"></div>
+      <div class="progress-row"><span>PROGRES</span><div class="progress"><i id="prog-bar" style="width:42%"></i></div><span id="prog-pct">42%</span></div>
+      <div class="console-actions">
+        <button class="cbtn" id="prev-btn">← Sebelumnya</button>
+        <button class="cbtn flag" id="flag-btn">⚑ Tandai ragu</button>
+        <button class="cbtn next" id="next-btn">Berikutnya →</button>
+      </div>
+      <div class="navgrid-label">NAVIGATOR SOAL · KLIK NOMOR UNTUK MELOMPAT</div>
+      <div class="navgrid" id="navgrid"></div>
+      <div class="legend">
+        <span><i style="background:#059669"></i><span id="lg-done">Terjawab 0</span></span>
+        <span><i style="background:#f59e0b"></i><span id="lg-ragu">Ragu 0</span></span>
+        <span><i style="background:#263650"></i><span id="lg-left">Belum 110</span></span>
+        <button class="cbtn" id="finish-btn" style="margin-left:auto;padding:8px 15px">Selesai &amp; Lihat Skor</button>
+      </div>
+    </div>
+  </div>
+</div></div></header>
+
+<section id="analisis"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="kicker">ANALISIS SKOR</div>
+    <h2>Bukan sekadar nilai.<br>Peta jalan menuju ambang.</h2>
+    <p>Setiap simulasi memetakan skor TWK, TIU, dan TKP terhadap ambang resmi, tren kenaikanmu, dan topik paling lemah yang harus dikejar besok.</p>
+  </div>
+  <div class="grid2">
+    <div class="card reveal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+        <div><h3>Tren Skor Simulasi</h3><p class="sub">8 simulasi terakhir · arahkan kursor ke titik grafik</p></div>
+        <span class="pill green">▲ +97 poin dalam 24 hari</span>
+      </div>
+      <canvas id="trend" width="760" height="230"></canvas>
+      <div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:8px">
+        <div><div class="score-big" id="last-score">408<small> / 550</small></div><p class="sub">Skor simulasi terakhir</p></div>
+        <div><div class="score-big" style="color:var(--blue)">#128</div><p class="sub">Peringkat simulasi nasional</p></div>
+        <div><div class="score-big" style="color:var(--green)">+18</div><p class="sub">Kenaikan simulasi ini</p></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>Skor per Subtes vs Ambang</h3>
+      <p class="sub">Garis hitam adalah ambang kelulusan resmi tiap subtes.</p>
+      <div style="margin-top:26px">
+        <div class="bar-row"><div class="lab">TWK <span id="lab-twk">105 / 150</span></div>
+          <div class="bar"><i id="bar-twk" style="width:70%;background:var(--blue)"></i><span class="thresh" data-l="65" style="left:43.3%"></span></div></div>
+        <div class="bar-row"><div class="lab">TIU <span id="lab-tiu">125 / 175</span></div>
+          <div class="bar"><i id="bar-tiu" style="width:71.4%;background:var(--cyan)"></i><span class="thresh" data-l="80" style="left:45.7%"></span></div></div>
+        <div class="bar-row"><div class="lab">TKP <span id="lab-tkp">178 / 225</span></div>
+          <div class="bar"><i id="bar-tkp" style="width:79.1%;background:var(--green)"></i><span class="thresh" data-l="166" style="left:73.8%"></span></div></div>
+      </div>
+      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:13px;padding:15px 17px;margin-top:24px">
+        <b style="font-size:14px">⚠ Fokus besok: TIU Numerik</b>
+        <p class="sub" style="margin-top:5px">Penguasaan deret dan perbandingan masih 48%. 25 menit drill terarah menutup celah terbesar menuju target 450.</p>
+      </div>
+      <p class="sub" style="margin-top:14px;font-size:12px">Analisis awal adalah contoh. Selesaikan paket untuk menggantinya dengan skormu.</p>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:22px">
+    <div class="card reveal">
+      <h3>Peta Kelemahan per Topik</h3>
+      <p class="sub">Filter subtes untuk melihat penguasaan tiap topik dari jawaban simulasimu.</p>
+      <div class="chips" id="topic-chips">
+        <button class="chip active" data-f="ALL">Semua</button>
+        <button class="chip" data-f="TWK">TWK</button>
+        <button class="chip" data-f="TIU">TIU</button>
+        <button class="chip" data-f="TKP">TKP</button>
+      </div>
+      <div id="topics"></div>
+    </div>
+    <div class="card reveal">
+      <h3>Kalkulator Target Instansi</h3>
+      <p class="sub">Geser target dan ritme belajarmu, estimasi hari menuju target langsung berubah.</p>
+      <div class="calc-row"><div class="lab"><span>Target skor</span><b id="calc-target-v">450</b></div>
+        <input type="range" id="calc-target" min="360" max="520" value="450"></div>
+      <div class="calc-row"><div class="lab"><span>Skor terakhir</span><b id="calc-now-v">408</b></div>
+        <input type="range" id="calc-now" min="280" max="500" value="408"></div>
+      <div class="calc-row"><div class="lab"><span>Jam belajar per hari</span><b id="calc-hours-v">2 jam</b></div>
+        <input type="range" id="calc-hours" min="1" max="6" value="2"></div>
+      <div class="chips" id="mode-chips">
+        <button class="chip active" data-m="1">Sepulang kerja</button>
+        <button class="chip" data-m="1.5">Full time</button>
+        <button class="chip" data-m="0.6">Akhir pekan</button>
+      </div>
+      <div class="calc-out"><b id="calc-days">±21 hari</b>
+        <p id="calc-note">42 poin lagi menuju 450. Dengan 2 jam per hari dan 3 simulasi per minggu, target tercapai sebelum SKD dimulai.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="rencana" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="kicker">RENCANA 45 HARI</div>
+    <h2>Satu misi jelas,<br>setiap hari sampai hari H.</h2>
+    <p>Materi, drill, dan simulasi CAT terjadwal 45 hari. Klik hari mana pun untuk melihat misinya, centang tugas untuk menaikkan XP dan menjaga streak.</p>
+  </div>
+  <div class="grid2">
+    <div class="card reveal" style="box-shadow:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <h3>Peta 45 Hari</h3>
+        <span class="pill blue">Hari 18 dari 45 · streak 12 hari 🔥</span>
+      </div>
+      <div class="plan-grid" id="plan-grid"></div>
+      <div class="legend" style="color:var(--muted)">
+        <span><i style="background:#d1fae5"></i>Selesai</span>
+        <span><i style="background:var(--blue)"></i>Hari ini</span>
+        <span><i style="background:#fffbeb;border:1.5px dashed #f59e0b"></i>Simulasi CAT</span>
+      </div>
+    </div>
+    <div class="card reveal" style="box-shadow:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 id="mission-title">Misi Hari 18 · TIU Numerik</h3>
+        <span class="pill amber" id="xp-pill">XP 60 / 100</span>
+      </div>
+      <div class="xpbar"><i id="xp-bar" style="width:60%"></i></div>
+      <div id="tasks" style="margin-top:10px"></div>
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:13px;padding:15px 17px;margin-top:18px">
+        <b style="font-size:14px">Coach ritme CAT · 54 detik per soal</b>
+        <p class="sub" style="margin-top:5px">Menit 0–35 kerjakan soal cepat. Menit 35–85 soal hitungan. Menit 85–100 kembali ke soal ragu, jangan kosongkan TKP.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:22px">
+    <div class="card reveal" style="box-shadow:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <h3>Speed Drill TIU · 60 Detik</h3>
+        <span class="pill blue mono" id="drill-timer">60s</span>
+      </div>
+      <p class="sub">Hitung kilat tanpa kalkulator. Benar +10, salah −5, streak 5 bonus +25.</p>
+      <div class="drill-q mono" id="drill-q">Siap?</div>
+      <p class="sub" style="text-align:center" id="drill-meta">Skor 0 · streak 0</p>
+      <div class="drill-opts" id="drill-opts"></div>
+      <button class="btn btn-primary" id="drill-start" style="width:100%;justify-content:center;margin-top:18px">Mulai Drill</button>
+    </div>
+    <div class="card reveal" style="box-shadow:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <h3>Ranking Simulasi Nasional</h3>
+        <button class="chip" id="rank-sim">Muat Ulang</button>
+      </div>
+      <p class="sub" style="margin-bottom:14px">Posisimu terhadap peserta simulasi paket yang sama minggu ini.</p>
+      <div id="ranking"></div>
+      <p class="sub" style="margin-top:12px;font-size:12px">Skor masuk ranking setelah paket selesai minimal 30 soal terjawab dan nama terisi.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="paket"><div class="wrap">
+  <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+    <div class="kicker">PAKET</div>
+    <h2>Sekali bayar. Akses sampai SKD selesai.</h2>
+    <p>Mulai gratis dengan mini tryout. Upgrade kapan pun, tanpa langganan, pembayaran QRIS dan e-wallet.</p>
+  </div>
+  <div class="grid3">
+    <div class="card price-card reveal">
+      <h3>Mini Tryout</h3><p class="sub">Coba rasa CAT asli sebelum membeli.</p>
+      <div class="price">Rp0</div><p class="sub">selamanya gratis</p>
+      <ul><li>1 paket mini 30 soal</li><li>Timer dan skor per subtes</li><li>Pembahasan 15 soal contoh</li><li>Analisis topik terlemah</li></ul>
+      <a class="btn btn-ghost" href="#simulasi">Mulai Gratis</a>
+    </div>
+    <div class="card price-card featured reveal">
+      <span class="tag-best">PALING DIPILIH</span>
+      <h3>SKD45 Lengkap</h3><p class="sub">Persiapan penuh 45 hari sampai hari H.</p>
+      <div class="price">Rp79rb<small> sekali bayar</small></div><p class="sub">akses sampai 21 Februari 2027</p>
+      <ul><li>10 paket CAT · 1.100 soal + pembahasan</li><li>Rencana belajar harian 45 hari</li><li>Analisis skor dan peta kelemahan</li><li>Ranking simulasi nasional</li><li>Ebook strategi dan materi ringkas</li><li>Pengingat WhatsApp harian</li></ul>
+      <button class="btn btn-primary buy-btn" data-plan="Lengkap Rp79rb">Ambil Paket Lengkap</button>
+    </div>
+    <div class="card price-card reveal">
+      <h3>SKD45 Dasar</h3><p class="sub">Simulasi inti untuk yang sudah punya materi.</p>
+      <div class="price">Rp49rb<small> sekali bayar</small></div><p class="sub">akses sampai 21 Februari 2027</p>
+      <ul><li>5 paket CAT · 550 soal + pembahasan</li><li>Skor per subtes vs ambang</li><li>Speed drill TIU</li><li>Rencana belajar 45 hari</li></ul>
+      <button class="btn btn-ghost buy-btn" data-plan="Dasar Rp49rb">Ambil Paket Dasar</button>
+    </div>
+  </div>
+
+  <div style="max-width:780px;margin:64px auto 0">
+    <div class="sec-head reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+      <div class="kicker">TANYA JAWAB</div><h2>Yang sering ditanyakan</h2>
+    </div>
+    <div class="faq reveal"><button>Apakah soalnya bocoran soal asli?<span class="plus">+</span></button>
+      <div class="a">Tidak. Semua soal disusun mengikuti kisi-kisi resmi SKD (TWK 30, TIU 35, TKP 45) dengan tingkat kesulitan setara ujian. Kami tidak menjual bocoran dan tidak menjanjikan kelulusan.</div></div>
+    <div class="faq reveal"><button>Saya kerja, masih sempat ikut rencana 45 hari?<span class="plus">+</span></button>
+      <div class="a">Rencana dirancang 60–90 menit per hari sepulang kerja, dengan simulasi penuh di akhir pekan. Kalkulator target di atas membantu menyesuaikan ritme dengan jam belajarmu.</div></div>
+    <div class="faq reveal"><button>Berapa lama akses paket berbayar?<span class="plus">+</span></button>
+      <div class="a">Sekali bayar, akses aktif sampai SKD selesai pada 21 Februari 2027. Tidak ada langganan dan tidak ada perpanjangan otomatis.</div></div>
+    <div class="faq reveal"><button>Pembayaran bisa lewat apa?<span class="plus">+</span></button>
+      <div class="a">QRIS, e-wallet, dan transfer bank. Akses aktif otomatis setelah pembayaran terkonfirmasi.</div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#" style="color:#fff;margin-bottom:14px"><span class="logo-mark">45</span><span>SKD<em>45</em></span></a>
+      <p style="line-height:1.7;max-width:300px">Platform simulasi CAT SKD CPNS dengan rencana belajar 45 hari, analisis skor, dan pembahasan tiap soal.</p>
+    </div>
+    <div><h4>PRODUK</h4><a href="#simulasi">Simulasi CAT</a><a href="#analisis">Analisis Skor</a><a href="#rencana">Rencana 45 Hari</a><a href="#paket">Paket</a></div>
+    <div><h4>BANTUAN</h4><a href="#paket">Cara Pembayaran</a><a href="#paket">Tanya Jawab</a><a href="/about">Hubungi Kami</a></div>
+    <div><h4>LEGAL</h4><a href="/terms">Syarat Layanan</a><a href="/privacy">Kebijakan Privasi</a><a href="/disclaimer">Disclaimer</a><a href="/about">Tentang SKD45</a></div>
+  </div>
+  <p class="disclaimer">SKD45 adalah platform persiapan belajar mandiri dan bukan afiliasi BKN, SSCASN, atau instansi pemerintah mana pun. Seleksi CPNS resmi tidak dipungut biaya. Soal latihan disusun mengikuti kisi-kisi resmi dan bukan bocoran soal ujian. © 2026 SKD45.</p>
+</div></footer>
+
+<div class="modal-bg" id="modal-bg"><div class="modal">
+  <div class="kicker" id="modal-kicker">HASIL SIMULASI</div>
+  <div class="score-big" id="modal-score" style="margin:10px 0">408<small> / 550</small></div>
+  <p class="sub" id="modal-note" style="color:var(--muted);line-height:1.65"></p>
+  <div id="modal-rows" style="text-align:left;margin:22px 0"></div>
+  <button class="btn btn-primary" id="modal-close" style="width:100%;justify-content:center">Kembali ke Simulasi</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="data/twk.js?v=1"></script>
+<script src="data/tkp.js?v=1"></script>
+<script src="data/tiu.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
